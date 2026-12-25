@@ -1,0 +1,361 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>PetForge · Frame bench</title><style>:root{color-scheme:dark;--bg:#171d1d;--panel:#1e2525;--edge:#394343;--ink:#ebe9db;--muted:#b2b9ae;--mint:#a5d5bf;--amber:#edb382;--bad:#ffc3b1;font:15px/1.52 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button,.button,select,input:not([type=file]):not([type=checkbox]){border:1px solid #53605b;background:#28312f;color:var(--ink);border-radius:5px}
+button,.button,select{min-height:38px;padding:7px 12px}button,.button,input[type=checkbox],summary,select{cursor:pointer}button:hover:not(:disabled),.button:hover,select:hover{background:#35423b;border-color:#93a792}button:disabled{opacity:.40;cursor:not-allowed}button.primary,.button.primary{background:#cbdcbe;color:#1d2b23;border-color:#cbdcbe;font-weight:650}button.primary:hover:not(:disabled),.button.primary:hover{background:#dbe9ce}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.button:focus-within{outline:3px solid var(--amber);outline-offset:3px}.button{display:inline-flex;align-items:center;position:relative}.button input[type=file]{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}header,main,footer{width:min(1120px,calc(100% - 48px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 16px;border-bottom:1px solid var(--edge)}.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:21px;letter-spacing:-.05em}.brand svg{color:var(--mint)}.brand small,.counter,.badge,dd,.kicker{font-family:ui-monospace,Consolas,monospace}.brand small{font-size:11px;color:var(--amber);border:1px solid #5d5546;border-radius:3px;padding:1px 5px;letter-spacing:0}p,h1,h2,h3,dl,dd,figure{margin:0}.headrow,.sectionhead,.transport,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.headrow{padding:30px 0 23px;align-items:flex-end}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mint);margin-bottom:3px;overflow-wrap:anywhere}.headrow .kicker{color:var(--amber)}h1{font-size:clamp(29px,4.4vw,54px);line-height:1.07;letter-spacing:-.06em;font-weight:620}h2{font-size:23px;line-height:1.25;letter-spacing:-.035em}h3{font-size:16px;letter-spacing:-.015em}.intro,.hint,.caption,.field>span,footer{color:var(--muted)}.intro{margin-top:9px}.actions,.controls,.manual{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.bench,.panel{border:1px solid var(--edge);border-radius:8px;background:var(--panel)}.bench{overflow:hidden}.sectionhead{padding:17px 20px 15px}.workspace{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(215px,1fr);border-top:1px solid var(--edge)}.viewer{min-width:0;padding:14px 18px 10px}.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}figure{border:1px solid #49534e;border-radius:5px;overflow:hidden}figcaption{display:flex;align-items:center;gap:8px;padding:6px 9px;font-size:12px;letter-spacing:.025em;background:#28312e}.dot{width:7px;height:7px;border-radius:50%;display:inline-block}.amber{background:var(--amber)}.mint{background:var(--mint)}.stage{background:#151e20}.stage canvas{display:block;max-height:260px;width:100%;aspect-ratio:192/208;object-fit:contain;image-rendering:pixelated}.transport{margin:10px 0}.counter{font-size:12px;color:var(--mint)}.film{display:flex;gap:5px;overflow:auto;padding:2px 2px 5px}.film button{flex:1 0 34px;min-width:0;position:relative;padding:1px;background:#26302e;border-color:#424c46}.film button.active{border-color:var(--amber);background:#3d3931}.film button span{display:block;font:10px ui-monospace,monospace;color:var(--muted)}.film canvas{width:28px;height:28px;object-fit:contain;image-rendering:pixelated}.caption,.hint{font-size:12px;line-height:1.65}.caption{padding-top:5px}.status{padding:10px 20px;background:#28312e;font-size:13px;min-height:40px;color:#d7e2cd;overflow-wrap:anywhere}.status.error{color:var(--bad)}aside{border-left:1px solid var(--edge);padding:17px 18px}.readings{margin:9px 0}.readings>div{margin-bottom:7px}dt{font-size:12px;color:var(--muted)}dd{color:var(--mint);font-size:20px;line-height:1.35}.manual,aside .controls{margin:10px 0}.pad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,32px);gap:3px}.pad button{padding:0;min-height:0}.pad #up{grid-column:2}.pad #left{grid-column:1}.field{display:grid;gap:4px;font-size:13px}.field.inline{display:flex;gap:6px;align-items:center}.field select,.field input{width:100%;min-width:0;padding:6px}.tick{display:flex;align-items:flex-start;gap:7px;font-size:13px;padding:4px 0;color:var(--ink)}.tick input{accent-color:#b3ceaf;margin:4px 0 0}.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin:15px 0 24px}.lower .panel{padding:16px;margin-bottom:13px}.panel .sectionhead{padding:0 0 12px}.panel details{margin-top:13px}.panel .field{margin:7px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.repair>button,.panel .controls{margin:7px 0}hr{border:0;border-top:1px solid var(--edge);margin:13px 0}.badge{font-size:11px;color:var(--muted)}.issues,.gridscroll{max-height:275px;overflow:auto}.issues button{display:block;text-align:left;font-size:12px;width:100%;margin-top:5px}.issues button.err{color:var(--bad)}.issues button.warn{color:var(--amber)}details summary{font-weight:630}details[open]>summary{margin-bottom:8px}.atlas{display:grid;grid-template-columns:100px repeat(8,37px);align-items:center;gap:3px;min-width:420px}.rowlabel{font:11px ui-monospace,monospace;color:var(--muted)}.tile{width:36px;height:37px;min-height:0;padding:0}.tile canvas{width:100%;height:100%;image-rendering:pixelated}.tile[data-role=reserved]{opacity:.5}.tile[data-sev=error]{border-color:#dd997f}.tile.selected{outline:1px solid var(--amber)}#proposal{padding:10px;border-left:3px solid var(--amber);margin:7px 0}#planList{font-size:12px;margin-bottom:7px;white-space:pre-line}footer{border-top:1px solid var(--edge);padding:14px 0 28px;font-size:12px}.hint{margin-top:5px}[hidden]{display:none!important}
+@media(max-width:750px){header,main,footer{width:calc(100% - 24px)}header{padding:13px 0 9px}.headrow{padding:19px 0 14px}.workspace,.lower{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--edge);padding:12px 14px}.readings{display:flex;gap:24px}.lower{gap:0}.stage canvas{max-height:245px}.sectionhead{padding:12px}.viewer{padding:10px}.stages{gap:6px}.panel .sectionhead{align-items:flex-start}.lower .panel{padding:12px}.status{padding:8px 12px}.transport button{min-height:40px;padding:6px 10px}.headrow .actions{gap:5px}.headrow .actions>*{padding:6px 9px}.caption{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}} 
+</style></head>
+<body><header><div class="brand"><svg aria-hidden="true" width="34" height="32" viewBox="0 0 34 32"><path d="M2 3H15V7H6V15H2ZM19 3H32V15H28V7H19ZM2 18H6V26H15V30H2ZM28 18H32V30H19V26H28Z" fill="currentColor"/><path d="M11 12H23V21H11Z" fill="#e9aa6e"/></svg><span>PetForge</span><small>0.2</small></div><button id="language">中文</button></header>
+<main>
+<div class="headrow"><div><p class="kicker" data-t="kicker">Frame registration</p><h1 data-t="title">The frame bench</h1><p class="intro" data-t="intro">Find the frame that jumps. Move it without redrawing anything.</p></div>
+<div class="actions"><label class="button primary"><span data-t="open">Open atlas</span><input id="atlasFile" type="file" accept="image/png,image/webp"></label><button id="demo" data-t="sample">Try the lamp</button><button id="new" data-t="blank">Blank atlas</button></div></div>
+<section class="bench" aria-labelledby="motionTitle"><div class="sectionhead"><div><p class="kicker" id="fileName"></p><h2 id="motionTitle" data-t="motion">Motion check</h2></div><label class="field inline"><span data-t="row">Action</span><select id="state"></select></label></div>
+<div class="workspace"><div class="viewer"><div class="stages"><figure><figcaption><i class="dot amber"></i><span data-t="original">Original</span></figcaption><div class="stage"><canvas id="before" width="192" height="208" aria-label="Original frame"></canvas></div></figure><figure><figcaption><i class="dot mint"></i><span data-t="work">Working copy</span></figcaption><div class="stage"><canvas id="after" width="192" height="208" aria-label="Working frame"></canvas></div></figure></div>
+<div class="transport"><div class="controls"><button id="play" data-t="pause">Pause</button><button id="prev" aria-label="Previous frame">‹</button><button id="step" aria-label="Next frame">›</button><span id="current" class="counter"></span></div><label class="tick"><input type="checkbox" id="guides" checked><span data-t="guide">Guides</span></label></div><div class="film" id="film" aria-label="Frame strip"></div>
+<p class="caption" id="frameDetail"></p></div>
+<aside><h3 data-t="measure">How far did it drift?</h3><dl class="readings"><div><dt data-t="xspan">Center, left to right</dt><dd id="spanX">—</dd></div><div><dt data-t="yspan">Bottom, top to bottom</dt><dd id="spanY">—</dd></div></dl><p class="hint" data-t="spanHelp">The two numbers compare the whole row before and after editing. A jumping pose should move.</p><hr><h3 data-t="move">Move one frame</h3><div class="manual"><div class="pad"><button id="up" aria-label="Up">↑</button><button id="left" aria-label="Left">←</button><button id="down" aria-label="Down">↓</button><button id="right" aria-label="Right">→</button></div><label class="field"><span data-t="stepSize">Step</span><select id="amount"><option value="1">1 px</option><option value="4">4 px</option><option value="8">8 px</option></select></label></div><p class="hint" data-t="moveHelp">Pick a frame first. Arrow keys also work when the strip has focus.</p><div class="controls"><button id="undo" data-t="undo">Undo</button><button id="redo" data-t="redo">Redo</button></div></aside></div>
+<p class="status" id="status" role="status" aria-live="polite"></p></section>
+<div class="lower"><div><section class="panel"><div class="sectionhead"><div><p class="kicker">01 / QA</p><h2 data-t="inspect">Check the sheet</h2></div><span class="badge" id="counts"></span></div>
+<div class="repair"><label class="tick"><input type="checkbox" id="align" checked><span data-t="align">Align this row (idle or waiting only)</span></label><label class="tick"><input type="checkbox" id="clear" checked><span data-t="clear">Clear marks in unused cells</span></label><label class="tick"><input type="checkbox" id="neutral" checked><span data-t="neutral">Copy idle pose to empty neutral slot</span></label>
+<button id="plan" data-t="proposal">Show proposed edits</button><div id="proposal" hidden><p id="planList"></p><button id="apply" class="primary" data-t="apply">Apply to working copy</button></div></div><div class="issues" id="issues"></div></section>
+<details class="panel" id="atlasDetails"><summary data-t="sheet">All frames</summary><p class="hint" data-t="gridHelp">Each square is one cell. Tap a square to inspect it above. Scroll sideways for the last columns.</p><div class="gridscroll" id="drop"><div class="atlas" id="grid"></div></div></details>
+</div><div><section class="panel"><div class="sectionhead"><div><p class="kicker">02 / PNG · ZIP</p><h2 data-t="export">Save a copy</h2></div></div><div class="controls"><button id="exportPng" data-t="png">Download PNG</button><button id="exportReport" data-t="json">Edit report</button></div><p class="hint" data-t="pngHelp">PNG keeps your current edits. The report lists changed cells and their measured positions.</p><details><summary data-t="pack">Make a pet package</summary><div class="fields"><label class="field">ID<input id="petId" value="my-pet" maxlength="64"></label><label class="field"><span data-t="name">Name</span><input id="petName" value="My pet" maxlength="100"></label></div><label class="field"><span data-t="description">Description (optional)</span><input id="description" maxlength="500"></label><label class="tick"><input type="checkbox" id="reviewed"><span data-t="reviewed">I checked the poses, gaze directions and artwork rights.</span></label><button id="exportZip" data-t="zip">Download ZIP</button><p class="hint" data-t="packHelp">Resolve red errors first. A passing scan does not test installation or tell which way a character is looking.</p></details></section>
+<details class="panel"><summary data-t="importRow">Import one action</summary><p class="hint" data-t="stripHelp">Use a horizontal strip with transparent gaps, or equal-size frames named in playback order. Individual frames keep the same origin and scale; strips share a scale and bottom line.</p><label class="field"><span data-t="row">Action</span><select id="rowTarget"></select></label><label class="tick"><input id="replace" type="checkbox"><span data-t="replace">Replace existing poses in this row</span></label><div class="controls"><label class="button"><span data-t="strip">Strip</span><input id="stripFile" type="file" accept="image/png,image/webp"></label><label class="button"><span data-t="separate">Individual frames</span><input id="multiFile" type="file" multiple accept="image/png,image/webp"></label></div></details></div></div>
+</main><footer><span>PetForge 0.2 · MIT</span><span data-t="footer">Your image stays in this browser tab. Closing it discards unsaved edits.</span></footer>
+<script>/* PetForge — original independent RGBA sprite QA engine, MIT. */
+(function(root,factory){const out=factory();if(typeof module==="object"&&module.exports)module.exports=out;else root.PetForge=out;})(typeof globalThis==="object"?globalThis:this,function(){
+"use strict";
+const W=192,H=208,C=8,AW=W*C, ROWS=[
+ ["idle",6],["running-right",8],["running-left",8],["waving",4],["jumping",5],
+ ["failed",8],["waiting",6],["running",6],["review",6],["look-0-157.5",8],["look-180-337.5",8]
+];
+const median=a=>{const b=[...a].sort((x,y)=>x-y);return b.length? (b[(b.length-1)>>1]+b[b.length>>1])/2:null};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function version(w,h){return w===AW&&h===H*9?1:w===AW&&h===H*11?2:0}
+function role(r,c,v){return c<ROWS[r][1]?"required":v===2&&r===0&&c===6?"neutral":"reserved"}
+function assertFrame(a){if(!(a instanceof Uint8Array||a instanceof Uint8ClampedArray)||a.length!==W*H*4)throw Error("Expected a 192×208 RGBA frame");}
+function getCell(pix,width,r,c){const frame=new Uint8ClampedArray(W*H*4);for(let y=0;y<H;y++){const start=((r*H+y)*width+c*W)*4;frame.set(pix.subarray(start,start+W*4),y*W*4)}return frame}
+function putCell(pix,width,r,c,frame){assertFrame(frame);for(let y=0;y<H;y++){const start=((r*H+y)*width+c*W)*4;pix.set(frame.subarray(y*W*4,(y+1)*W*4),start)}}
+function metrics(data,th=16){
+ assertFrame(data);let x0=W,y0=H,x1=0,y1=0,rawX0=W,rawY0=H,rawX1=0,rawY1=0,area=0,raw=0,opaque=0,edge=0,rawEdge=0,hash=2166136261;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=(y*W+x)*4,a=data[i+3],e=x<2||y<2||x>=W-2||y>=H-2;
+  if(a){raw++;rawX0=Math.min(rawX0,x);rawY0=Math.min(rawY0,y);rawX1=Math.max(rawX1,x+1);rawY1=Math.max(rawY1,y+1);if(e)rawEdge++;}
+  if(a>th){area++;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+1);y1=Math.max(y1,y+1);if(e)edge++;}
+  if(a>=250)opaque++;
+  // Ignore RGB values under fully transparent pixels.
+  for(let k=0;k<4;k++){hash^=(a||k===3)?data[i+k]:0;hash=Math.imul(hash,16777619)}
+ }
+ const bbox=area?[x0,y0,x1,y1]:null,rawBox=raw?[rawX0,rawY0,rawX1,rawY1]:null;
+ return {area,raw,opaque,edge,rawEdge,bbox,rawBox,width:area?x1-x0:0,height:area?y1-y0:0,baseline:area?y1:null,cx:area?(x0+x1)/2:null,hash:hash>>>0};
+}
+function issue(code,severity,row,col,detail){return{code,severity,row,col,detail}}
+function inspectAtlas(pix,width,height,known){
+ const v=version(width,height);if(!v)return{version:0,width,height,valid:false,cells:[],rows:[],issues:[issue("geometry","error",null,null,"Expected 1536×1872 (v1) or 1536×2288 (v2).")]};
+ if(pix.length!==width*height*4)throw Error("RGBA buffer length does not match dimensions");
+ const cells=[],rows=[],issues=[];let required=0,present=0;
+ for(let r=0;r<(v===2?11:9);r++){
+  const row=[];for(let c=0;c<8;c++){
+   const m=known?.[r*8+c]??metrics(getCell(pix,width,r,c));let k=role(r,c,v);const item={row:r,col:c,state:ROWS[r][0],role:k,...m};cells.push(item);
+   if(k==="required"){required++; if(m.area)present++;else issues.push(issue("missing","error",r,c,"Required frame contains no visible foreground."));if(m.area&&m.area<64)issues.push(issue("sparse","error",r,c,"Less than 64 visible pixels."));}
+   if(k==="neutral"&&!m.area)issues.push(issue("neutral","warning",r,c,"Neutral look frame is missing; copy idle if appropriate."));
+   if(k==="reserved"&&m.raw)issues.push(issue("reserved","error",r,c,"Reserved cell has "+m.raw+" non-zero alpha pixels."));
+   if(k!=="reserved"&&m.area){row.push(item);if(m.edge>0)issues.push(issue("edge","error",r,c,m.edge+" foreground pixels lie within 2 px of the cell edge; possible clipping."));else if(m.rawEdge>0)issues.push(issue("faint-edge","warning",r,c,"Low-alpha pixels touch the edge."));
+   if(m.area>0.90*W*H)issues.push(issue("opaque","error",r,c,"Foreground fills over 90% of cell; possible background."));}
+  }
+  const anim=row.filter(x=>x.role==="required");
+  const h=median(anim.map(x=>x.height)),base=median(anim.map(x=>x.baseline)),center=median(anim.map(x=>x.cx));
+  const baselineSpread=anim.length?Math.max(...anim.map(x=>x.baseline))-Math.min(...anim.map(x=>x.baseline)):null;
+  const centerSpread=anim.length?Math.max(...anim.map(x=>x.cx))-Math.min(...anim.map(x=>x.cx)):null;
+  const hspread=anim.length?Math.max(...anim.map(x=>x.height))-Math.min(...anim.map(x=>x.height)):null;
+  if(anim.length>1&&new Set(anim.map(x=>x.hash)).size===1)issues.push(issue("static","warning",r,null,"Every frame is pixel-identical. Confirm the intended motion."));
+  if(anim.length>1&&r===4&&baselineSpread<8)issues.push(issue("jump","warning",r,null,"Jump lift under 8 px; inspect motion."));
+  if(anim.length>1&&![1,2,4].includes(r)&&baselineSpread>10)issues.push(issue("baseline","warning",r,null,"Baseline span "+baselineSpread+" px; possible vertical jitter."));
+  if(anim.length>1&&centerSpread>16)issues.push(issue("center","warning",r,null,"Horizontal center span "+centerSpread.toFixed(1)+" px; inspect registration."));
+  if(h&&hspread/h>0.20)issues.push(issue("scale","warning",r,null,"Height varies >20%; could be squash/stretch or scale drift."));
+  rows.push({row:r,state:ROWS[r][0],expected:ROWS[r][1],present:anim.length,medianHeight:h,baseline:base,center,baselineSpread,centerSpread,hspread});
+ }
+ const idle=rows[0]?.medianHeight;if(idle)for(const row of rows){if(row.row===4&&row.medianHeight&&Math.abs(row.medianHeight-idle)/idle>.15)issues.push(issue("jump-scale","warning",4,null,"Jump body height differs >15% from idle. Review transition."));}
+ return{version:v,width,height,valid:issues.every(x=>x.severity!=="error"),required,present,cells,rows,issues};
+}
+function analyze(pix,width,height){return inspectAtlas(pix,width,height,null)}
+// Caller provides exact patches between the previous report and this buffer.
+// Re-evaluate all row rules; scan alpha again only in touched cells.
+function analyzeUpdated(pix,width,height,prior,patches){
+ if(!prior||!prior.version||prior.width!==width||prior.height!==height||!Array.isArray(patches))return analyze(pix,width,height);
+ const known=prior.cells.slice();for(const p of patches){if(!Number.isInteger(p.row)||!Number.isInteger(p.col)||p.row<0||p.col<0||p.col>=C||p.row>=height/H)throw Error("Invalid changed cell");known[p.row*8+p.col]=null}
+ return inspectAtlas(pix,width,height,known);
+}
+function translate(frame,dx,dy){assertFrame(frame);dx=Math.round(dx);dy=Math.round(dy);if(!Number.isSafeInteger(dx)||!Number.isSafeInteger(dy))throw Error("Invalid translation");const b=metrics(frame).rawBox;if(b&&(b[0]+dx<0||b[1]+dy<0||b[2]+dx>W||b[3]+dy>H))throw Error("Translation would clip pixels");let out=new Uint8ClampedArray(frame.length);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let i=(y*W+x)*4,xx=x+dx,yy=y+dy;if(xx>=0&&xx<W&&yy>=0&&yy<H)out.set(frame.subarray(i,i+4),(yy*W+xx)*4)}
+ return out}
+function createPlan(report,opts={}){
+ if(!report.version)return[];let ops=[];const clear=opts.clearReserved===true,neutral=opts.fillNeutral===true,align=opts.alignRows===true;
+ for(const c of report.cells){
+  if(clear&&c.role==="reserved"&&c.raw)ops.push({kind:"clear",row:c.row,col:c.col,reason:"Remove "+c.raw+" stray pixels from reserved cell in a new copy."});
+  if(neutral&&c.role==="neutral"&&!c.raw&&report.cells[0].area>=64&&report.cells[0].edge===0)ops.push({kind:"copy-idle",row:0,col:6,reason:"Copy idle frame 1 into empty neutral slot."});
+  // Motion rows are deliberately excluded. Never autocorrect a clipped or sparse pose.
+  if(align&&c.role==="required"&&c.rawBox&&c.area>=64&&!c.edge&&[0,6].includes(c.row)){
+   const row=report.rows[c.row];if(row.baselineSpread>10||row.centerSpread>16){
+    let dx=Math.round(row.center-c.cx),dy=Math.round(row.baseline-c.baseline),b=c.rawBox;
+    if(Math.abs(dx)>12||Math.abs(dy)>12)continue;
+    if((dx||dy)&&b[0]+dx>=2&&b[1]+dy>=2&&b[2]+dx<=W-2&&b[3]+dy<=H-2)ops.push({kind:"translate",row:c.row,col:c.col,dx,dy,reason:"Align to median of the same non-locomotion row; manual review needed."});
+   }
+  }
+ }
+ return ops;
+}
+function applyPlan(pix,width,height,ops){
+ const v=version(width,height);if(!v||pix.length!==width*height*4)throw Error("Invalid atlas");if(!Array.isArray(ops))throw Error("Invalid plan");
+ const out=new Uint8ClampedArray(pix);const seen=new Set();
+ for(const op of ops){const{row:r,col:c}=op; if(!Number.isInteger(r)||!Number.isInteger(c)||r<0||r>=height/H||c<0||c>=C||seen.has(r+":"+c))throw Error("Invalid or duplicate target cell");seen.add(r+":"+c);
+  let k=role(r,c,v);
+  if(op.kind==="clear"&&k==="reserved")putCell(out,width,r,c,new Uint8ClampedArray(W*H*4));
+  else if(op.kind==="copy-idle"&&k==="neutral"&&!metrics(getCell(out,width,r,c)).raw){const idle=getCell(out,width,0,0),m=metrics(idle);if(m.area<64||m.edge||m.area>0.9*W*H)throw Error("Idle source is not suitable");putCell(out,width,r,c,idle)}
+  else if(op.kind==="translate"&&k==="required"&&[0,6].includes(r)&&Number.isInteger(op.dx)&&Number.isInteger(op.dy)&&Math.abs(op.dx)<=12&&Math.abs(op.dy)<=12){putCell(out,width,r,c,translate(getCell(out,width,r,c),op.dx,op.dy))}
+  else throw Error("Unsafe or invalid operation: "+op.kind)
+ }
+ return out;
+}
+function splitStrip(pix,width,height,count){
+ if(!Number.isInteger(width)||!Number.isInteger(height)||width<=0||height<=0||pix.length!==width*height*4||count<1||count>8||!Number.isInteger(count))throw Error("Invalid strip geometry");
+ let groups=[],start=-1;const has=new Uint8Array(width);
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(pix[(y*width+x)*4+3])has[x]=1;
+ for(let x=0;x<=width;x++){if(x<width&&has[x]){if(start<0)start=x}else if(start>=0){groups.push([start,x]);start=-1}}
+ if(groups.length!==count)throw Error("Detected "+groups.length+" separate alpha groups, expected "+count+". Use a clean horizontal strip with fully transparent gaps or import individual frames.");
+ let boxes=groups.map(([x0,x1])=>{let y0=height,y1=0;for(let y=0;y<height;y++)for(let x=x0;x<x1;x++)if(pix[(y*width+x)*4+3]){y0=Math.min(y0,y);y1=Math.max(y1,y+1)}
+ return{x0,x1,y0,y1}});
+ if(boxes.some(b=>b.x0===0||b.x1===width||b.y0===0||b.y1===height))throw Error("Foreground touches source edge; cannot determine whether it is clipped");
+ const top=Math.min(...boxes.map(b=>b.y0)),bot=Math.max(...boxes.map(b=>b.y1)),maxw=Math.max(...boxes.map(b=>b.x1-b.x0)),scale=Math.min((W-12)/maxw,(H-12)/(bot-top),1);
+ return boxes.map(b=>{let sw=Math.max(1,Math.round((b.x1-b.x0)*scale)),sh=Math.max(1,Math.round((b.y1-b.y0)*scale));return{...b,sx:b.x0,sy:b.y0,w:b.x1-b.x0,h:b.y1-b.y0,dx:Math.floor((W-sw)/2),dy:Math.round(H-6-(bot-b.y0)*scale),dw:sw,dh:sh}});
+}
+function layoutSeparate(images,count){
+ if(!Array.isArray(images)||images.length!==count||!Number.isInteger(count)||count<1||count>8)throw Error("Select exactly "+count+" frames");
+ const {width,height}=images[0];if(!Number.isInteger(width)||!Number.isInteger(height)||width<=0||height<=0)throw Error("Invalid frame size");
+ const boxes=images.map(im=>{
+  if(im.width!==width||im.height!==height||im.pixels.length!==width*height*4)throw Error("All individual frames must share a canvas size to preserve motion");
+  let x0=width,x1=0,y0=height,y1=0,area=0;
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(im.pixels[(y*width+x)*4+3]){area++;x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1)}
+  if(area<64||x0===0||x1===width||y0===0||y1===height||area>width*height*.90)throw Error("A frame is missing, touches the edge or has a painted background");
+  return{x0,x1,y0,y1}
+ });
+ const top=Math.min(...boxes.map(b=>b.y0)),bot=Math.max(...boxes.map(b=>b.y1)),left=Math.min(...boxes.map(b=>b.x0)),right=Math.max(...boxes.map(b=>b.x1));
+ const scale=Math.min((W-12)/(right-left),(H-12)/(bot-top),1),originX=Math.floor((W-(right-left)*scale)/2),originY=H-6-Math.round((bot-top)*scale);
+ return boxes.map(b=>{let x=originX+Math.round((b.x0-left)*scale),y=originY+Math.round((b.y0-top)*scale),x1=originX+Math.round((b.x1-left)*scale),y1=originY+Math.round((b.y1-top)*scale);
+  return{sx:b.x0,sy:b.y0,w:b.x1-b.x0,h:b.y1-b.y0,dx:x,dy:y,dw:Math.max(1,x1-x),dh:Math.max(1,y1-y)};});
+}
+function blank(v=2){if(v!==1&&v!==2)throw Error("Unknown version");let height=H*(v===1?9:11);return{width:AW,height,pixels:new Uint8ClampedArray(AW*height*4)}}
+function manifest(id,name,description,v){if(v!==1&&v!==2)throw Error("Invalid version");if(!/^[a-z0-9][a-z0-9-]{0,63}$/.test(id))throw Error("ID: 1–64 lowercase letters, digits or hyphens");if(!name.trim()||name.length>100||description.length>500)throw Error("Name or description length is invalid");return{id,displayName:name.trim(),description,spritesheetPath:"spritesheet.png",...(v===2?{spriteVersionNumber:2}:{})}}
+function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0}
+function zipStore(files){
+ const te=new TextEncoder(),parts=[],central=[];let offset=0,totalCentral=0;const seen=new Set();
+ for(const f of files){if(!/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(f.name)||f.name.split("/").some(s=>s===".."||s===".")||seen.has(f.name))throw Error("Unsafe ZIP filename");seen.add(f.name);
+ const name=te.encode(f.name),data=typeof f.data==="string"?te.encode(f.data):new Uint8Array(f.data),n=data.length,crc=crc32(data);if(n>0xffffffff)throw Error("File too large");
+ const lh=new Uint8Array(30+name.length),lv=new DataView(lh.buffer);
+ lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x800,true);lv.setUint16(12,0x21,true);lv.setUint32(14,crc,true);lv.setUint32(18,n,true);lv.setUint32(22,n,true);lv.setUint16(26,name.length,true);lh.set(name,30);
+ const ch=new Uint8Array(46+name.length),cv=new DataView(ch.buffer);
+ cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint16(14,0x21,true);cv.setUint32(16,crc,true);cv.setUint32(20,n,true);cv.setUint32(24,n,true);cv.setUint16(28,name.length,true);cv.setUint32(42,offset,true);ch.set(name,46);
+ parts.push(lh,data);central.push(ch);offset+=lh.length+n;totalCentral+=ch.length}
+ if(seen.size>65535||offset+totalCentral>0xffffffff)throw Error("Archive too large");let e=new Uint8Array(22),ev=new DataView(e.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,seen.size,true);ev.setUint16(10,seen.size,true);ev.setUint32(12,totalCentral,true);ev.setUint32(16,offset,true);const out=new Uint8Array(offset+totalCentral+22);let position=0;for(const p of [...parts,...central,e]){out.set(p,position);position+=p.length}return out
+}
+return{W,H,AW,C,ROWS,version,role,metrics,getCell,putCell,analyze,analyzeUpdated,translate,createPlan,applyPlan,splitStrip,layoutSeparate,blank,manifest,crc32,zipStore}
+});
+</script><script>/* Working copies for PetForge. No UI or image-codec dependencies. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./core"));
+  else root.PetStudio = factory(root.PetForge);
+})(globalThis, function (P) {
+"use strict";
+const {W,H,AW,C} = P;
+const PIX = W*H*4;
+function eq(a,b){return a.length===b.length&&!a.some((v,i)=>v!==b[i])}
+function integer(v){return Number.isSafeInteger(v)}
+function anchor(m){return [m.cx,m.baseline]}
+function validXY(a,row,col){return integer(row)&&integer(col)&&row>=0&&row<a.height/H&&col>=0&&col<C}
+function shift(frame,dx,dy){
+  if(!integer(dx)||!integer(dy)||Math.abs(dx)>12||Math.abs(dy)>12)throw Error("STEP");
+  if(!P.metrics(frame).raw)throw Error("EMPTY");
+  return P.translate(frame,dx,dy);
+}
+// Preview derives from measured bounds in the selected row, not frame order or the sprite's name.
+function rowPlan(report,row){
+  if(![0,6].includes(row))return [];
+  return P.createPlan(report,{alignRows:true}).filter(o=>o.row===row).map(o=>({...o,anchor:"bbox-center / lower edge"}));
+}
+function planAt(pix,width,height,report,row,options={}){
+  let ops=rowPlan(report,row);
+  if(!options.align)ops=[];
+  return [...ops,...P.createPlan(report,{clearReserved:!!options.clear,fillNeutral:!!options.neutral})];
+}
+function reportRow(pixels,width,row){
+ const positions=[];
+ for(let i=0;i<P.ROWS[row][1];i++){const m=P.metrics(P.getCell(pixels,width,row,i));positions.push({frame:i+1,x:m.cx,y:m.baseline});}
+ const span=key=>{const v=positions.map(f=>f[key]).filter(Number.isFinite);return v.length?Math.max(...v)-Math.min(...v):null};
+ return {positions,spanX:span("x"),spanY:span("y")};
+}
+class Session{
+ constructor(a,limit=24*1024*1024){
+  if(!P.version(a.width,a.height)||a.pixels.length!==a.width*a.height*4)throw Error("FORMAT");
+  if(!integer(limit)||limit<2*PIX)throw Error("HISTORY_LIMIT");
+  this.width=a.width;this.height=a.height;this.original=new Uint8ClampedArray(a.pixels);this.pixels=this.original.slice();this.initialReport=P.analyze(this.original,this.width,this.height);this.report=this.initialReport;
+  this.limit=limit;this.undoStack=[];this.redoStack=[];this.bytes=0;this.forgotten=0;this.revision=0;
+ }
+ commit(label, edits){
+  if(!Array.isArray(edits))throw Error("EDIT");const seen=new Set(),patches=[];
+  for(const e of edits){
+    if(!validXY(this,e.row,e.col)||!(e.after instanceof Uint8Array||e.after instanceof Uint8ClampedArray)||e.after.length!==PIX)throw Error("EDIT");
+    const key=e.row+":"+e.col;if(seen.has(key))throw Error("DUPLICATE");seen.add(key);
+    const before=P.getCell(this.pixels,this.width,e.row,e.col);
+    if(!eq(before,e.after))patches.push({row:e.row,col:e.col,before,after:e.after.slice()});
+  }
+  if(!patches.length)return 0;
+  // A single edit too large for the undo budget is refused rather than applied without undo.
+  const bytes=patches.length*2*PIX;if(bytes>this.limit)throw Error("TOO_LARGE");
+  for(const item of this.redoStack)this.bytes-=item.bytes;this.redoStack=[];
+  while(this.bytes+bytes>this.limit&&this.undoStack.length){this.bytes-=this.undoStack.shift().bytes;this.forgotten++;}
+  const entry={label,patches,bytes};this.undoStack.push(entry);this.bytes+=bytes;this.write(entry,"after");return patches.length;
+ }
+ write(entry,key){for(const p of entry.patches)P.putCell(this.pixels,this.width,p.row,p.col,p[key]);this.report=P.analyzeUpdated(this.pixels,this.width,this.height,this.report,entry.patches);this.revision++;}
+ undo(){const e=this.undoStack.pop();if(!e)return false;this.redoStack.push(e);this.write(e,"before");return true}
+ redo(){const e=this.redoStack.pop();if(!e)return false;this.undoStack.push(e);this.write(e,"after");return true}
+ reset(){this.pixels=this.original.slice();this.report=this.initialReport;this.undoStack=[];this.redoStack=[];this.bytes=0;this.forgotten=0;this.revision++}
+ nudge(row,col,dx,dy){if(!validXY(this,row,col)||P.role(row,col,this.report.version)==="reserved")throw Error("RESERVED");
+  return this.commit("nudge",[{row,col,after:shift(P.getCell(this.pixels,this.width,row,col),dx,dy)}]);
+ }
+ propose(row,options){return {revision:this.revision,ops:planAt(this.pixels,this.width,this.height,this.report,row,options)}}
+ apply(proposal){if(!proposal||proposal.revision!==this.revision)throw Error("STALE");if(!proposal.ops.length)return 0;
+  const out=P.applyPlan(this.pixels,this.width,this.height,proposal.ops);
+  return this.commit("plan",proposal.ops.map(o=>({row:o.row,col:o.col,after:P.getCell(out,this.width,o.row,o.col)})));
+ }
+ changes(){const result=[];
+  for(let r=0;r<this.height/H;r++)for(let c=0;c<8;c++){
+    const b=this.initialReport.cells[r*8+c],a=this.report.cells[r*8+c];
+    if(!eq(P.getCell(this.original,this.width,r,c),P.getCell(this.pixels,this.width,r,c)))result.push({row:r,frame:c+1,before:anchor(b),after:anchor(a),visiblePixelsBefore:b.area,visiblePixelsAfter:a.area});
+  }return result;
+ }
+}
+return {Session,eq,shift,rowPlan,reportRow};
+});
+</script><script>/* Original synthetic registration target: a clockwork test lamp, drawn on an integer grid. */
+(function(root,make){if(typeof module==="object"&&module.exports)module.exports=make(require("./core"));else root.PetFixture=make(root.PetForge)})(globalThis,function(P){
+"use strict";
+const offsets=[[0,0],[10,-9],[-9,10],[9,-10],[-10,9],[0,0]];
+const COL={outline:"#263339",foot:"#424d4b",edge:"#768780",steel:"#9eafa3",light:"#d9dfc5",shadow:"#855442",red:"#b55b43",orange:"#ec965b",cream:"#f5d398",glass:"#354f53",rim:"#517879",glow:"#a9e3c2",black:"#172c32"};
+const colors=Object.fromEntries(Object.entries(COL).map(([k,h])=>[k,[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16),255]]));
+function sprite(r,f){
+ const out=new Uint8ClampedArray(P.W*P.H*4);let x=96,y=153;if(r===4)y-=Math.round(25*Math.sin(f*Math.PI/4));
+ const put=(xx,yy,n)=>{xx+=x;yy+=y;if(xx>=0&&yy>=0&&xx<P.W&&yy<P.H)out.set(colors[n],(yy*P.W+xx)*4)};
+ const rect=(l,t,w,h,n)=>{for(let j=t;j<t+h;j++)for(let i=l;i<l+w;i++)put(i,j,n)};
+ const hull=(l,t,rr,bb,cut,n)=>{for(let j=t;j<=bb;j++){const d=Math.max(0,cut-Math.min(j-t,bb-j));rect(l+d,j,rr-l-2*d+1,1,n)}};
+ // Skids, rivets, curved cast shell, green glass, calibration bars and a changing signal.
+ rect(-31,-6,19,6,"outline");rect(12,-6,19,6,"outline");rect(-30,-5,17,3,"steel");rect(13,-5,17,3,"steel");
+ hull(-35,-64,34,-6,7,"outline");hull(-32,-61,31,-9,6,"shadow");hull(-32,-60,28,-14,5,"red");
+ rect(-25,-59,46,3,"orange");rect(-29,-47,2,24,"orange");rect(-19,-16,40,3,"shadow");
+ hull(-26,-55,25,-27,4,"outline");hull(-24,-53,23,-29,3,"rim");hull(-21,-51,20,-30,2,"glass");
+ const p=(r>=9?(f+8*(r-9)):f);const w=(r===0&&(f===3||f===4))?2:6;
+ rect(-15,-45,30,1,"rim");rect(-15,-40,30,1,"rim");rect(-15,-35,30,1,"rim");
+ const beam=r>=9?Math.round(7*Math.cos(p*Math.PI/8)):0;
+ rect(-6+beam,-43,3,w,"glow");rect(4+beam,-43,3,w,"glow");
+ rect(-22,-22,15,2,"outline");for(let i=0;i<4;i++)rect(-22+i*4,-23-(i===(f%4)?2:0),2,3+(i===(f%4)?2:0),"cream");
+ rect(13,-23,7,6,"outline");rect(14,-22,4,3,"steel");
+ for(const i of [-28,26]){rect(i,-30,2,2,"light");rect(i,-16,2,2,"light")}
+ rect(-9,-68,18,4,"outline");rect(-6,-70,12,3,"edge");rect(-2,-79,4,10,"outline");
+ hull(-6,-84,5,-78,2,"outline");hull(-4,-82,3,-80,1,f%3===1?"glow":"orange");
+ if(r===1||r===2){const side=r===1?1:-1;rect(side*27-2,-5+(f%2)*2,4,3,"orange")}
+ if(r===3){rect(31,-47-f*2,7,4,"cream")}
+ return out;
+}
+function atlas(){
+ const a=P.blank(2);
+ for(let r=0;r<11;r++)for(let f=0;f<P.ROWS[r][1];f++){let s=sprite(r,f);if(r===0)s=P.translate(s,...offsets[f]);P.putCell(a.pixels,a.width,r,f,s)}
+ const mark=new Uint8ClampedArray(P.W*P.H*4);mark.set([238,149,88,255],(35*P.W+30)*4);P.putCell(a.pixels,a.width,0,7,mark);return a;
+}
+return {atlas,sprite,offsets};
+});
+</script><script>"use strict";
+(()=>{
+const P=window.PetForge,S=window.PetStudio,F=window.PetFixture,$=id=>document.getElementById(id);
+const zh={kicker:"逐帧校准",title:"精灵动画校准台",intro:"找出跳了一下的那帧，把它挪回来。不用重画。",open:"打开精灵图",sample:"试用小灯示例",blank:"新建空图",motion:"动作对照",row:"动作",original:"原图",work:"工作副本",pause:"暂停",play:"播放",guide:"参考线",measure:"这一排晃了多少？",xspan:"轮廓中心的左右跨度",yspan:"轮廓底边的上下跨度",spanHelp:"箭头两边是整排动作在修改前、后的数值。跳跃本来就该有高低，不必归零。",move:"微调当前帧",stepSize:"步长",moveHelp:"点下面的帧格可定格。帧格有焦点时，方向键也能移动图像。",undo:"撤销",redo:"重做",inspect:"检查整张图",align:"对齐当前行（仅待机、等待）",clear:"清除保留格里的杂点",neutral:"用首帧待机补空白中立格",proposal:"列出建议改动",apply:"应用到副本",sheet:"展开所有帧",gridHelp:"一格就是一帧。点它可在上方查看；窄屏向右滑看余下的格子。",export:"保存副本",png:"下载 PNG",json:"改动记录",pngHelp:"PNG 保存当前副本。改动记录会列出改了哪几帧，以及修改前后的像素位置。",pack:"打包成宠物文件",name:"名称",description:"介绍（可空）",reviewed:"已人工核对动作、视线方向和素材使用权。",zip:"下载 ZIP",packHelp:"先处理红色错误。像素检查不代表能成功安装，也判断不了角色在看哪儿。",importRow:"导入一组动作",stripHelp:"可选带透明间隔的横条图，或按播放顺序命名的等大单帧图。单帧图共用原点和比例；横条图共用比例和基线。",replace:"允许替换这行已有帧",strip:"选择横条图",separate:"选择多张单帧图",footer:"图片只在当前标签页处理。关闭前记得下载副本。"};
+const en={};document.querySelectorAll("[data-t]").forEach(e=>en[e.dataset.t]=e.textContent);en.play="Play";const labels=["待机","向右跑","向左跑","招手","跳跃","失败","等待","忙碌","复核","视线 0–157.5°","视线 180–337.5°"];
+let lang=navigator.language?.toLowerCase().startsWith("zh")?"zh":"en",model=null,row=0,frame=0,playing=false,tick=0,file="",fixture=false,proposal=null,busy=false,shownKey="",gridKey="",ordinal=0,issueKey="",timer=null;
+const L=(a,b)=>lang==="zh"?b:a;const t=k=>lang==="zh"?(zh[k]||en[k]):en[k];const rowLabel=n=>lang==="zh"?labels[n]:P.ROWS[n][0];const unit=v=>v===null?"—":String(v);
+function status(a,b,err=false){const s=$("status");s.textContent=L(a,b);s.className="status"+(err?" error":"");s.setAttribute("role",err?"alert":"status")}
+function busyGuard(fn){return async(...args)=>{if(busy)return;busy=true;try{await fn(...args)}catch(e){let code=String(e?.message||e);let mapped=({EMPTY:"空白帧没有可移动的像素。",RESERVED:"保留格不能用作动作帧。",STALE:"副本已变动，请重新列出建议。",STEP:"步长应为不超过 12 的整数。",TOO_LARGE:"本次改动超过撤销缓存，请分批操作。","Translation would clip pixels":"移动后会裁掉像素，已取消。",FORMAT:"图集尺寸不符合 v1/v2 规格。",OCCUPIED:"这行已有图像；要替换请先勾选允许替换。",FILES:"选择的图片数量与该行必需帧数不同。",FORMAT_FILE:"请选择不超过 20 MiB 的 PNG 或 WebP。",SIZE:"图像过大或尺寸不正确。",DECODE:"无法解码这张图片。",REVIEW:"请先解决错误并勾选人工核对。",ENCODE:"PNG 编码失败。",SAME_NAME:"单帧文件名重复，请给每帧不同的编号。","ID: 1–64 lowercase letters, digits or hyphens":"ID 仅限小写字母、数字和短横线，长度 1–64，不能以短横线开头。","Name or description length is invalid":"名称不能为空或超过 100 字符，描述最多 500 字符。","Foreground touches source edge; cannot determine whether it is clipped":"图像紧贴原图边缘，无法判断是否被裁掉。请加透明边距。","All individual frames must share a canvas size to preserve motion":"单帧图画布尺寸不同，请先统一尺寸。","A frame is missing, touches the edge or has a painted background":"有帧为空、紧贴边缘或几乎没有透明背景。"})[code]||(code.startsWith("Detected ")?"透明间隔分出的姿态数不对。请改用单帧导入。":code);
+ let eng=({EMPTY:"This frame is empty.",RESERVED:"Unused cells cannot be nudged.",STALE:"The copy changed. Preview the edits again.",STEP:"Choose a whole-pixel step up to 12.",TOO_LARGE:"This edit exceeds the undo budget. Work in smaller batches.",FORMAT:"Expected 1536×1872 or 1536×2288.",OCCUPIED:"The row is occupied. Enable replacement first.",FILES:"The number of files must match the row's frame count.",FORMAT_FILE:"Choose a PNG or WebP up to 20 MiB.",SIZE:"Invalid dimensions or image too large.",DECODE:"Could not decode this image.",REVIEW:"Resolve errors and confirm visual review first.",ENCODE:"PNG encoding failed.",SAME_NAME:"Give each frame a distinct numbered filename."})[code]||code;status(eng,mapped,true)}finally{busy=false}}}
+function cv(w=P.W,h=P.H){let c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function img(c,p,w=P.W,h=P.H){c.width=w;c.height=h;c.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(p),w,h),0,0);return c}
+function cell(a,r,c){return P.getCell(a,model.width,r,c)}
+function decode(f){return new Promise((ok,no)=>{if(!f||!/\.(png|webp)$/i.test(f.name)||f.size>20*1024*1024)return no(Error("FORMAT_FILE"));const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);return (i.naturalWidth*i.naturalHeight>16000000||i.naturalWidth<1||i.naturalHeight<1)?no(Error("SIZE")):ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(Error("DECODE"))};i.src=u})}
+function pixels(im){const c=cv(im.naturalWidth,im.naturalHeight),ctx=c.getContext("2d");ctx.drawImage(im,0,0);return {width:c.width,height:c.height,pixels:ctx.getImageData(0,0,c.width,c.height).data,canvas:c}}
+function clean(){proposal=null;$("proposal").hidden=true;$("reviewed").checked=false}
+function pick(r,c,run=false){row=r;frame=c;playing=run;$("state").value=String(r);invalidatePlan();render();}
+function invalidatePlan(){proposal=null;$("proposal").hidden=true}
+function options(sel){sel.replaceChildren(...Array.from({length:model.height/P.H},(_,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=rowLabel(i);return o}))}
+function install(a,n,isDemo=false){model=new S.Session(a);ordinal++;file=n;fixture=isDemo;row=0;frame=isDemo?2:0;playing=isDemo&&!(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);shownKey=gridKey=issueKey="";clean();$("align").checked=true;$("clear").checked=true;$("neutral").checked=true;
+ if(isDemo){model.apply(model.propose(0,{align:true,neutral:true,clear:true}));}
+ options($("state"));options($("rowTarget"));$("state").value="0";$("rowTarget").value="0";render();
+}
+let cachedRow="",poses=[];
+function stage(c,pose,reference,which){
+ const g=c.getContext("2d");g.fillStyle="#182123";g.fillRect(0,0,P.W,P.H);
+ if($("guides").checked){g.strokeStyle="#283335";g.lineWidth=1;g.beginPath();for(let x=0;x<P.W;x+=16){g.moveTo(x+.5,0);g.lineTo(x+.5,P.H)}for(let y=0;y<P.H;y+=16){g.moveTo(0,y+.5);g.lineTo(P.W,y+.5)}g.stroke();
+  if(reference.baseline!==null){g.setLineDash([4,3]);g.strokeStyle=which?"#83ae99":"#af926e";g.beginPath();g.moveTo(0,reference.baseline+.5);g.lineTo(P.W,reference.baseline+.5);g.moveTo(reference.center+.5,0);g.lineTo(reference.center+.5,P.H);g.stroke();g.setLineDash([]);}
+ }
+ g.drawImage(pose,0,0);
+}
+function display(){if(!model)return;const m=model.report,base=model.initialReport,orig=base.cells[row*8+frame],work=m.cells[row*8+frame],ref=base.rows[row];const key=[ordinal,model.revision,row].join(":");if(cachedRow!==key){poses=[];cachedRow=key}if(!poses[frame])poses[frame]=[img(cv(),cell(model.original,row,frame)),img(cv(),cell(model.pixels,row,frame))];stage($("before"),poses[frame][0],ref,false);stage($("after"),poses[frame][1],ref,true);
+ $("current").textContent=(frame+1)+" / "+(frame<P.ROWS[row][1]?P.ROWS[row][1]:8);$("play").textContent=playing?t("pause"):t("play");
+ const n=(a,b)=>unit(a)+" → "+unit(b)+" px";$("spanX").textContent=n(ref.centerSpread,m.rows[row].centerSpread);$("spanY").textContent=n(ref.baselineSpread,m.rows[row].baselineSpread);
+ $("frameDetail").textContent=L("Frame ","第 ")+(frame+1)+L(" · center X: "," 帧 · 中心 X：")+n(orig.cx,work.cx)+L(" · base Y: "," · 底边 Y：")+n(orig.baseline,work.baseline);
+ for(const b of $("film").children){b.classList.toggle("active",Number(b.dataset.f)===frame);b.setAttribute("aria-pressed",Number(b.dataset.f)===frame?"true":"false")}
+ for(const id of ["left","right","up","down"])$(id).disabled=work.role==="reserved"||!work.raw;
+}
+function issueName(i){
+ const d=({missing:"必要帧为空",sparse:"可见像素不足 64 个",neutral:"中立格为空",reserved:"保留格有非透明像素",edge:"可见像素贴边，检查是否被裁切","faint-edge":"微透明像素贴边",opaque:"轮廓占满画布，检查背景",static:"这一行动作的帧完全相同",jump:"抬升不到 8 px，请检查跳跃动作",baseline:"底边跨度超过 10 px",center:"横向中心跨度超过 16 px",scale:"各帧轮廓高度相差超过 20%","jump-scale":"跳跃与待机的高度相差超过 15%"})[i.code];
+ return L(i.detail,d||i.detail);
+}
+function renderIssues(){const el=$("issues"),a=model.report.issues,k=ordinal+":"+model.revision+":"+lang;if(issueKey===k)return;issueKey=k;el.replaceChildren();
+ for(const issue of a){const b=document.createElement("button");b.className=issue.severity==="error"?"err":"warn";b.textContent=(issue.severity==="error"?"× ":"△ ")+(issue.row==null?"":rowLabel(issue.row)+(issue.col==null?"":" #"+(issue.col+1))+" · ")+issueName(issue);b.onclick=()=>{if(issue.row!==null){pick(issue.row,issue.col??0);$("motionTitle").scrollIntoView?.({block:"start"})}};el.append(b)}
+ if(!a.length){const line=document.createElement("p");line.className="hint";line.textContent=L("No pixel flags in this copy.","这份副本没有触发像素警告。");el.append(line)}
+}
+function renderGrid(){if(!$("atlasDetails").open)return;const k=[ordinal,model.revision,lang,row,frame].join(":");if(gridKey===k)return;gridKey=k;const target=$("grid"),f=document.createDocumentFragment();for(let r=0;r<model.height/P.H;r++){const lab=document.createElement("span");lab.className="rowlabel";lab.textContent=rowLabel(r);f.append(lab);
+  for(let c=0;c<8;c++){const b=document.createElement("button"),it=model.report.cells[r*8+c];b.className="tile"+(r===row&&c===frame?" selected":"");b.dataset.role=it.role;b.dataset.sev=model.report.issues.some(i=>i.row===r&&i.col===c&&i.severity==="error")?"error":"ok";b.setAttribute("aria-label",rowLabel(r)+" #"+(c+1));b.append(img(cv(),cell(model.pixels,r,c)));b.onclick=()=>{pick(r,c);$("motionTitle").scrollIntoView?.({block:"start"})};f.append(b)}}
+ target.replaceChildren(f)}
+function render(){const report=model.report,r=report.rows[row];const k=[ordinal,model.revision,row,lang].join(":");if(shownKey!==k){shownKey=k;const f=$("film");f.replaceChildren();for(let c=0;c<r.expected;c++){const b=document.createElement("button"),s=document.createElement("span");b.dataset.f=String(c);s.textContent=String(c+1).padStart(2,"0");b.setAttribute("aria-label",rowLabel(row)+" #"+(c+1));b.append(img(cv(),cell(model.pixels,row,c)),s);b.onclick=()=>{frame=c;playing=false;display()};f.append(b)}}
+ $("fileName").textContent=(fixture?L("Sample / clockwork lamp","合成示例 / 校准小灯"):file)+" · "+model.width+" × "+model.height;$("counts").textContent=report.present+"/"+report.required+L(" frames · "," 帧 · ")+report.issues.filter(i=>i.severity==="error").length+L(" errors"," 错误");
+ $("undo").disabled=!model.undoStack.length;$("redo").disabled=!model.redoStack.length;$("exportZip").disabled=!report.valid||!$("reviewed").checked;renderGrid();renderIssues();display();
+}
+function localize(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("language").textContent=lang==="zh"?"EN":"中文";
+ const accessible={up:["Move up","上移"],down:["Move down","下移"],left:["Move left","左移"],right:["Move right","右移"],prev:["Previous frame","上一帧"],step:["Next frame","下一帧"],before:["Original frame","原始帧"],after:["Edited frame","修改后的帧"],film:["Frame strip","动作帧列表"]};
+ for(const [id,names] of Object.entries(accessible))$(id).setAttribute("aria-label",L(...names));
+ if(model){const target=$("rowTarget").value;options($("state"));options($("rowTarget"));$("state").value=String(row);$("rowTarget").value=target||"0";invalidatePlan();render()}}
+function nudge(dx,dy){return busyGuard(async()=>{playing=false;const s=Number($("amount").value||1);model.nudge(row,frame,dx*s,dy*s);clean();render();status("Moved frame "+(frame+1)+". Undo to compare.","已移动第 "+(frame+1)+" 帧。可点撤销查看刚才的位置。");})}
+for(const [id,dx,dy] of [["up",0,-1],["down",0,1],["left",-1,0],["right",1,0]])$(id).onclick=nudge(dx,dy);
+$("film").addEventListener("keydown",e=>{const id=({ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"})[e.key];if(id&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$(id).click()}});
+$("state").onchange=()=>pick(Number($("state").value),0,false);$("guides").onchange=display;$("atlasDetails").ontoggle=renderGrid;
+$("play").onclick=()=>{playing=!playing;if(frame>=P.ROWS[row][1])frame=0;display()};for(const [id,d] of [["step",1],["prev",-1]])$(id).onclick=()=>{playing=false;const n=P.ROWS[row][1];frame=((frame+d)%n+n)%n;display()};
+timer=setInterval(()=>{if(model&&playing&&!document.hidden){frame=(frame+1)%P.ROWS[row][1];display()}},165);
+$("undo").onclick=()=>{if(model.undo()){clean();render();status("Last edit undone.","已撤销上一步。")}};$("redo").onclick=()=>{if(model.redo()){clean();render();status("Edit restored.","已重做。")}};
+function allowReplace(){return fixture||!model||(!model.undoStack.length&&!model.forgotten)||window.confirm(L("Discard edits in this tab and open another sheet? Download the PNG first if you want to keep them.","打开另一张图会丢弃当前副本的修改。需要保留请先下载 PNG。继续吗？"))}
+function demo(){if(!allowReplace())return;install(F.atlas(),"",true);status("Synthetic lamp: four misplaced frames are corrected on the right. Undo to try the repair yourself.","合成小灯有 4 帧错位，右栏已对齐。点「撤销」，就能自己试一遍。")}
+$("demo").onclick=demo;$("new").onclick=()=>{if(!allowReplace())return;install(P.blank(),"v2");status("Blank sheet. Open “Import one action” to start.","已新建空图。展开「导入一组动作」放入第一排图。")};
+$("language").onclick=()=>{lang=lang==="zh"?"en":"zh";localize();if(fixture)status("Original on the left. Edits on the right.","左边是原图，右边是修改后的副本。");else status("Language changed.","已切换语言。")};
+$("reviewed").onchange=()=>{$("exportZip").disabled=!model.report.valid||!$("reviewed").checked};
+["align","neutral","clear"].forEach(id=>$(id).onchange=invalidatePlan);
+$("plan").onclick=()=>{proposal=model.propose(row,{align:$("align").checked,neutral:$("neutral").checked,clear:$("clear").checked});const lines=proposal.ops.map(o=>rowLabel(o.row)+" #"+(o.col+1)+": "+(o.kind==="translate"?("Δx "+o.dx+", Δy "+o.dy+" px"):o.kind==="clear"?L("clear unused cell","清空保留格"):L("copy first idle frame","复制待机首帧")));$("proposal").hidden=false;$("apply").disabled=!lines.length;$("planList").textContent=lines.join("\n")||L("No eligible changes. Use the frame controls for a deliberate move.","没有符合条件的改动。如需调整，请逐帧微调。")};
+$("apply").onclick=busyGuard(async()=>{const n=model.apply(proposal);clean();render();status("Edited "+n+" cells. Original unchanged.","已修改 "+n+" 个格子，原图保持不变。")});
+async function openFile(f){if(!f||!allowReplace())return;const im=await decode(f);if(!P.version(im.naturalWidth,im.naturalHeight))throw Error("FORMAT");install(pixels(im),f.name);status("File open. No edits applied.","已打开精灵图，尚未改动任何一帧。")}
+$("atlasFile").onchange=busyGuard(async()=>{try{await openFile($("atlasFile").files?.[0])}finally{$("atlasFile").value=""}});
+const drop=$("drop");drop.addEventListener("dragover",e=>e.preventDefault());drop.addEventListener("drop",e=>{e.preventDefault();busyGuard(()=>openFile(e.dataTransfer.files[0]))()});
+function place(sources,boxes,r){const changes=boxes.map((b,i)=>{const c=cv(),g=c.getContext("2d");g.imageSmoothingEnabled=false;g.drawImage(sources[i].canvas,b.sx,b.sy,b.w,b.h,b.dx,b.dy,b.dw,b.dh);return {row:r,col:i,after:g.getImageData(0,0,P.W,P.H).data}});model.commit("import-row",changes);clean();pick(r,0);$("replace").checked=false;status("Row imported. Undo restores the previous poses.","这排已导入，撤销可恢复导入前的样子。")}
+function available(r,count){for(let i=0;i<count;i++)if(model.report.cells[r*8+i].raw&&!$("replace").checked)throw Error("OCCUPIED")}
+for(const [id,many] of [["stripFile",false],["multiFile",true]])$(id).onchange=busyGuard(async()=>{try{const fs=Array.from($(id).files||[]);if(!fs.length)return;const r=Number($("rowTarget").value||0),n=P.ROWS[r][1];available(r,n);
+ if(many){if(fs.length!==n)throw Error("FILES");if(new Set(fs.map(f=>f.name)).size!==n)throw Error("SAME_NAME");fs.sort((a,b)=>a.name.localeCompare(b.name,"en",{numeric:true})||(a.name<b.name?-1:1));const ims=[];for(const f of fs){const im=await decode(f);if(im.naturalWidth*im.naturalHeight>4e6)throw Error("SIZE");ims.push(pixels(im))}place(ims,P.layoutSeparate(ims,n),r)}
+ else{const im=pixels(await decode(fs[0]));place(Array(n).fill(im),P.splitStrip(im.pixels,im.width,im.height,n),r)}}finally{$(id).value=""}});
+function download(payload,name,type){const b=payload instanceof Blob?payload:new Blob([payload],{type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function png(){return new Promise((ok,no)=>img(cv(),model.pixels,model.width,model.height).toBlob(b=>b?ok(b):no(Error("ENCODE")),"image/png"))}
+$("exportPng").onclick=busyGuard(async()=>download(await png(),"spritesheet-edited.png","image/png"));
+$("exportReport").onclick=()=>download(JSON.stringify({format:"petforge-qa-2",version:model.report.version,dimensions:[model.width,model.height],required:model.report.required,present:model.report.present,changedCells:model.changes(),before:model.initialReport.rows,after:model.report.rows,issues:model.report.issues,notice:"Zero-based row, one-based frame. Centers and bottom edges describe visible alpha >16. No installation or pose validation."},null,2),"petforge-report.json","application/json");
+$("exportZip").onclick=busyGuard(async()=>{if(!model.report.valid||!$("reviewed").checked)throw Error("REVIEW");const m=P.manifest($("petId").value,$("petName").value,$("description").value,model.report.version),b=await png();if(b.size>20*1024*1024)throw Error("SIZE");
+ download(P.zipStore([{name:m.id+"/pet.json",data:JSON.stringify(m,null,2)+"\n"},{name:m.id+"/spritesheet.png",data:new Uint8Array(await b.arrayBuffer())}]),m.id+".zip","application/zip");status("ZIP downloaded; nothing was installed.","已下载 ZIP，未执行安装。")});
+localize();demo();
+})();
+</script></body></html>

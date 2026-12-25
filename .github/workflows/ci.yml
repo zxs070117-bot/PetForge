@@ -1,0 +1,72 @@
+name: Sprite QA
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test tests/*.test.js
+      - run: python3 build.py && git diff --exit-code -- PetForge.html
+  offline-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save @napi-rs/canvas
+      - run: python3 -m pip install Pillow
+      - run: node tests/ui-smoke.cjs /tmp/petforge-ui && python3 tests/check-export.py /tmp/petforge-ui
+  chromium:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/browser-check.cjs ./browser-shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chromium-screenshots
+          path: browser-shots/*.png
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository_owner == 'zxs070117-bot'
+    needs: [test, offline-ui, chromium]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: petforge-v0.2.0-alpha-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble release
+        run: |
+          set -eu
+          mkdir -p /tmp/petforge-dist
+          git archive --format=zip --prefix=PetForge/ HEAD > /tmp/petforge-dist/PetForge-v0.2.0-alpha-source.zip
+          cp PetForge.html /tmp/petforge-dist/PetForge-v0.2.0-alpha.html
+          cp docs/PetForge-motion.gif docs/PetForge-motion.mp4 docs/lamp-registration.png /tmp/petforge-dist/
+          cd /tmp/petforge-dist
+          sha256sum *.html *.zip *.gif *.mp4 *.png > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Publish prerelease after acceptance checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if gh release view v0.2.0-alpha --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+          else
+            gh release create v0.2.0-alpha /tmp/petforge-dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "PetForge v0.2.0-alpha" --notes-file docs/release-notes.md --prerelease
+          fi

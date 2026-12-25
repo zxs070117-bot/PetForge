@@ -1,0 +1,211 @@
+{
+  "fixture": "Clockwork lamp, synthetic registration target",
+  "before": {
+    "positions": [
+      {
+        "frame": 1,
+        "x": 96,
+        "y": 153
+      },
+      {
+        "frame": 2,
+        "x": 106,
+        "y": 144
+      },
+      {
+        "frame": 3,
+        "x": 87,
+        "y": 163
+      },
+      {
+        "frame": 4,
+        "x": 105,
+        "y": 143
+      },
+      {
+        "frame": 5,
+        "x": 86,
+        "y": 162
+      },
+      {
+        "frame": 6,
+        "x": 96,
+        "y": 153
+      }
+    ],
+    "spanX": 20,
+    "spanY": 20
+  },
+  "after": {
+    "positions": [
+      {
+        "frame": 1,
+        "x": 96,
+        "y": 153
+      },
+      {
+        "frame": 2,
+        "x": 96,
+        "y": 153
+      },
+      {
+        "frame": 3,
+        "x": 96,
+        "y": 153
+      },
+      {
+        "frame": 4,
+        "x": 96,
+        "y": 153
+      },
+      {
+        "frame": 5,
+        "x": 96,
+        "y": 153
+      },
+      {
+        "frame": 6,
+        "x": 96,
+        "y": 153
+      }
+    ],
+    "spanX": 0,
+    "spanY": 0
+  },
+  "changedCells": [
+    {
+      "row": 0,
+      "frame": 2,
+      "before": [
+        106,
+        144
+      ],
+      "after": [
+        96,
+        153
+      ],
+      "visiblePixelsBefore": 4410,
+      "visiblePixelsAfter": 4410
+    },
+    {
+      "row": 0,
+      "frame": 3,
+      "before": [
+        87,
+        163
+      ],
+      "after": [
+        96,
+        153
+      ],
+      "visiblePixelsBefore": 4410,
+      "visiblePixelsAfter": 4410
+    },
+    {
+      "row": 0,
+      "frame": 4,
+      "before": [
+        105,
+        143
+      ],
+      "after": [
+        96,
+        153
+      ],
+      "visiblePixelsBefore": 4410,
+      "visiblePixelsAfter": 4410
+    },
+    {
+      "row": 0,
+      "frame": 5,
+      "before": [
+        86,
+        162
+      ],
+      "after": [
+        96,
+        153
+      ],
+      "visiblePixelsBefore": 4410,
+      "visiblePixelsAfter": 4410
+    },
+    {
+      "row": 0,
+      "frame": 7,
+      "before": [
+        null,
+        null
+      ],
+      "after": [
+        96,
+        153
+      ],
+      "visiblePixelsBefore": 0,
+      "visiblePixelsAfter": 4410
+    },
+    {
+      "row": 0,
+      "frame": 8,
+      "before": [
+        30.5,
+        36
+      ],
+      "after": [
+        null,
+        null
+      ],
+      "visiblePixelsBefore": 1,
+      "visiblePixelsAfter": 0
+    }
+  ],
+  "edits": [
+    {
+      "kind": "translate",
+      "row": 0,
+      "col": 1,
+      "dx": -10,
+      "dy": 9,
+      "reason": "Align to median of the same non-locomotion row; manual review needed.",
+      "anchor": "bbox-center / lower edge"
+    },
+    {
+      "kind": "translate",
+      "row": 0,
+      "col": 2,
+      "dx": 9,
+      "dy": -10,
+      "reason": "Align to median of the same non-locomotion row; manual review needed.",
+      "anchor": "bbox-center / lower edge"
+    },
+    {
+      "kind": "translate",
+      "row": 0,
+      "col": 3,
+      "dx": -9,
+      "dy": 10,
+      "reason": "Align to median of the same non-locomotion row; manual review needed.",
+      "anchor": "bbox-center / lower edge"
+    },
+    {
+      "kind": "translate",
+      "row": 0,
+      "col": 4,
+      "dx": 10,
+      "dy": -9,
+      "reason": "Align to median of the same non-locomotion row; manual review needed.",
+      "anchor": "bbox-center / lower edge"
+    },
+    {
+      "kind": "copy-idle",
+      "row": 0,
+      "col": 6,
+      "reason": "Copy idle frame 1 into empty neutral slot."
+    },
+    {
+      "kind": "clear",
+      "row": 0,
+      "col": 7,
+      "reason": "Remove 1 stray pixels from reserved cell in a new copy."
+    }
+  ]
+}

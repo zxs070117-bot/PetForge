@@ -1,0 +1,46 @@
+✔ v1/v2 exact dimensions and count (374.852377ms)
+✔ wrong dimensions rejected (0.301854ms)
+✔ mismatched RGBA length rejected (0.292551ms)
+✔ missing required frame blocks export (126.795389ms)
+✔ low alpha reserved content is blocking (173.709343ms)
+✔ faint RGB with alpha zero not counted (2.34647ms)
+✔ correctly reports bounding box and baseline (3.787288ms)
+✔ foreground touching edge blocks (166.656533ms)
+✔ near-full cell possible painted bg blocks (151.631426ms)
+✔ copy neutral and reserved repair are non-destructive (336.43699ms)
+✔ never clear required frames, do not allow duplicate operations (127.574251ms)
+✔ translation preserves visible pixels and rejects clipping (25.625886ms)
+✔ static and jump diagnostics are warnings (126.76295ms)
+✔ auto alignment never alters running, jumping, or look directions (119.948938ms)
+✔ manifest validates ID and version (12.825877ms)
+✔ ZIP CRC known vector, path safety (14.884003ms)
+✔ strip splitting preserves orderly groups + shared scale + relative lift (30.001839ms)
+✔ strip clipping rejected (5.165081ms)
+✔ individual frames use shared scale and preserve lift (8.828504ms)
+✔ exactly four idle poses drift in the synthetic input and the same four are proposed (123.232229ms)
+✔ applied correction reproduces independent pristine drawing for all six frames and leaves blinks intact (456.227064ms)
+✔ manual nudge updates working position; undo and redo restore exact bytes (112.331157ms)
+✔ new edit after undo discards only redo branch (168.313946ms)
+✔ automatic corrections excluded for motion, look, waving and performance rows, manual moves allowed (146.33416ms)
+✔ fractional, empty, out-of-range and reserved manual moves cannot change the sheet (146.498825ms)
+✔ clipping a single alpha=1 pixel is rejected even with otherwise safe visible bounds (26.690847ms)
+✔ same proposal cannot be replayed after another change, including change followed by undo (431.087115ms)
+✔ oversize atomic changes/invalid batches cannot leave partially changed frames (78.818986ms)
+✔ history evicts oldest complete patch only; reset can recover original after eviction (232.079098ms)
+✔ mutating the caller's pixels after commit cannot alter history (126.744628ms)
+✔ independent PNG frames keep their original horizontal travel after layout (16.046557ms)
+✔ unchanged plans do not consume an undo entry (82.372864ms)
+✔ blank rows give no numeric drift and all required frames are reported missing (54.258414ms)
+✔ incremental reports remain equal to full scans after nudge, mixed plan, row replace, undo and redo (351.177498ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3062.546593
+UI harness (generated PetForge.html + native Canvas): PASS.
+Independent Pillow/zipfile check: PASS. Exactly 6 changed atlas cells and CRC-valid ZIPs.
+FFprobe: H.264 video only, yuv420p, 920x560, 144 frames, 24 fps, 6.0 s.
+Browser/device visual acceptance: not run; see docs/testing.md.

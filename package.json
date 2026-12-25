@@ -1,0 +1,1 @@
+{"name":"petforge-sprite-qa","version":"0.2.0-alpha","private":true,"scripts":{"test":"node --test tests/*.test.js && python3 build.py"},"license":"MIT"}
